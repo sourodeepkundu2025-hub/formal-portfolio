@@ -7,7 +7,15 @@ const css = resolve(root, "styles.css");
 await Promise.all([access(index), access(css)]);
 const html = await readFile(index, "utf8");
 const required = ["<main id=\"main\"", "id=\"research\"", "id=\"experience\"", "id=\"education\"", "id=\"contact\"", "styles.css", "sourodeepkundu2025-hub"];
-const forbidden = [/C:\\Users\\/i, /(?:github_pat|api[_ -]?key|password)\s*[:=]/i];
+const forbidden = [
+  /C:\\Users\\/i,
+  /(?:github_pat|api[_ -]?key|password)\s*[:=]/i,
+  /drive\.google\.com\/file\/d\//i,
+  /02-IPR-R003|IDF-B/i,
+  /execution class:|evidence boundary:/i,
+  /source review behind this site|undergoing document-by-document review/i,
+  /not a peer-reviewed publication|not an attendance certificate/i,
+];
 const missing = required.filter((token) => !html.includes(token));
 const leaked = forbidden.filter((pattern) => pattern.test(html));
 if (missing.length || leaked.length) {
