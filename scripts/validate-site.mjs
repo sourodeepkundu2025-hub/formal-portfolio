@@ -15,6 +15,8 @@ const forbidden = [
   /execution class:|evidence boundary:/i,
   /source review behind this site|undergoing document-by-document review/i,
   /not a peer-reviewed publication|not an attendance certificate/i,
+  /\bCGPA\s*[:\d]/i,
+  /\b(?:\d+\s+)?(?:earned\s+)?credits completed\b/i,
 ];
 const missing = required.filter((token) => !html.includes(token));
 const leaked = forbidden.filter((pattern) => pattern.test(html));
