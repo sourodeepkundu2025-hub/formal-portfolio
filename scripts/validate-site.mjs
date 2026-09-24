@@ -29,6 +29,7 @@ const publicationCount = (html.match(/<li(?: class="[^"]+")?>\s*<p class="record
 const roleCount = (html.match(/class="timeline-content"/g) ?? []).length;
 const projectCount = (html.match(/class="project-card(?: project-card-featured)?"/g) ?? []).length;
 const iitgExecutionClassCount = (html.match(/<strong>Execution class:<\/strong> conceptual/g) ?? []).length;
+const nitReportScopeBounded = /literature-led/.test(html) && /not a benchmark record/i.test(html) && /no project-specific QML evaluation or quantified result/i.test(html);
 const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]));
 const brokenAnchors = [...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]).filter((id) => !ids.has(id));
 const misclassifiedAward = /Satyendra Nath Bose Scholar|<p class="record-kind">SCHOLARSHIP · SUMMER 2024<\/p>/.test(html);
@@ -36,8 +37,8 @@ const protocolStepCount = (html.match(/data-protocol-step="\d+"/g) ?? []).length
 const missingProtocolFallback = !html.includes('class="protocol-controls" data-protocol-controls hidden') || protocolStepCount !== 6;
 const literatureMetricsPresentedAsOurs = ["29.83%", "29.77%", "1.25%"].some((metric) => html.includes(metric));
 const unsupportedIitgPerformanceClaim = /simulation work examined protocol stages and system measures such as latency, fidelity, speed and reliability/i.test(html);
-if (missing.length || leaked.length || publicationCount !== 8 || roleCount < 18 || projectCount < 15 || iitgExecutionClassCount < 2 || brokenAnchors.length || misclassifiedAward || missingProtocolFallback || literatureMetricsPresentedAsOurs || unsupportedIitgPerformanceClaim) {
-  console.error(JSON.stringify({ missing, leaked: leaked.map(String), publicationCount, roleCount, projectCount, iitgExecutionClassCount, brokenAnchors, misclassifiedAward, protocolStepCount, missingProtocolFallback, literatureMetricsPresentedAsOurs, unsupportedIitgPerformanceClaim }));
+if (missing.length || leaked.length || publicationCount !== 8 || roleCount < 18 || projectCount < 15 || iitgExecutionClassCount < 2 || !nitReportScopeBounded || brokenAnchors.length || misclassifiedAward || missingProtocolFallback || literatureMetricsPresentedAsOurs || unsupportedIitgPerformanceClaim) {
+  console.error(JSON.stringify({ missing, leaked: leaked.map(String), publicationCount, roleCount, projectCount, iitgExecutionClassCount, nitReportScopeBounded, brokenAnchors, misclassifiedAward, protocolStepCount, missingProtocolFallback, literatureMetricsPresentedAsOurs, unsupportedIitgPerformanceClaim }));
   process.exit(1);
 }
 console.log(`Formal site validation passed for ${root}: ${publicationCount} publisher-linked works, ${roleCount} experience/programme records, ${projectCount} project stories and valid in-page links.`);
