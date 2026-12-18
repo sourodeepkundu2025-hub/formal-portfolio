@@ -16,7 +16,7 @@ Open `dist/index.html` in a browser, or serve `dist/` with a local static server
 
 ## Continue work from another computer
 
-The GitHub repository is the shared source of truth; no copy of the Philips workspace or local knowledge base is needed to edit the public site. Clone it on a machine where you have GitHub access:
+The GitHub repository is the shared source of truth; no copy of any private workspace or local knowledge base is needed to edit the public site. Clone it on a machine where you have GitHub access:
 
 ```powershell
 git clone https://github.com/sourodeepkundu2025-hub/formal-portfolio.git
